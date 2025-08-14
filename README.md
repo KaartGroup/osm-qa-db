@@ -18,17 +18,17 @@ osm-qa-db imports into a postgreSQL an OSM extracts from geofabrik for a country
 * java for osmosis - `sudo apt install default-jre`
 * wsl 2 (ubuntu)
 
+Run `main.sh` with paramenters to generate osm-qa-db output.<br>
+
 Example command for a country:
 `./main.sh -c romania -u armin -p armin` <br>
 `-c` for country | `-u` for db username | `-p` for db password.
 
-Run main.sh with paramenters to generate osm-qa-db output.<br>
-`-c` for country | `-u` for db username | `-p` for db password.
-
-
 **NOTES:**
 
 * `chmod u+x main.sh` before first run <br>
+* `chmod u+x osmosis/bin/osmosis` before first run <br>
+* osmosis must be added as environment variable
 * You must have `CREATEDB` privileges with your postgreSQL role <br>
 * in main.sh the import is hardcoded to `localhost:5434` - you can change it to your required hostname + port. Check what port is postgreSQL listening in `/etc/postgresql/16/main/postgresql.conf` <br>
 * For WSL 2 users make sure to start postgresql service first `sudo service postgresql start`<br>
