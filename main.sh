@@ -34,7 +34,7 @@ psql $dbname -f osmosis/bin/pgsnapshot_schema_0.6.sql
 psql $dbname -f osmosis/bin/pgsnapshot_schema_0.6_linestring.sql
 echo "Database is ready for import."
 #import using osmosis
-#NOTE your host could have a different port - default is 5432
+#NOTE your host could have a different port - default is 5432 - I am using 5434 because postgreSQL is installed on WSL2
 osmosis -v --rbf input_file/$dbname-latest.osm.pbf --wp host=localhost:5434 database=$dbname user=$dbuser password=$dbpass
 #run .sql checkers
 psql $dbname -f sql/navi.sql 
@@ -47,7 +47,7 @@ psql $dbname -f sql/roads_without_surface.sql
 psql $dbname -f sql/wierd_names.sql 
 psql $dbname -f sql/wrong_oneway_tag.sql
 psql $dbname -f sql/name_uppercase.sql
-#create folder for output
+#create folder for output if it does not exist
 mkdir -p output
 #export in output/
 pgsql2shp -f output/links_with_problems.shp -h localhost -p 5434 -u $dbuser -P $dbpass $dbname links_with_problems 
@@ -80,3 +80,4 @@ date=$(date +%d/%m/%Y)
 name="${now}_links_with_problems #Kaart 2024 #MR"
 mkdir -p output/$now
 mv output/*.geojson output/$now/
+echo "osm-qa-db script finished succesfully check output/$dbname for output. "
