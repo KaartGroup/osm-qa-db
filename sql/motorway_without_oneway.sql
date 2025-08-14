@@ -1,0 +1,2 @@
+create table motorway_without_oneway as 
+(select id,tags->'highway' as highway,linestring from navi where ((tags->'highway'='motorway_link' or tags->'highway'='motorway') and tags ? 'oneway'=false) and tags ? 'junction'=false);

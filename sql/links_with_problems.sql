@@ -1,0 +1,1 @@
+create table links_with_problems as (select id,tags->'highway' as highway,linestring from navi where (tags->'highway' like '%_link') and (tags ? 'ref' or tags ? 'name'));
