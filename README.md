@@ -7,6 +7,7 @@ osm-qa-db imports into a postgreSQL an OSM extracts from geofabrik for a country
 * motorway_without_oneway - `motorways that don't have an oneway tag`
 * name_uppercase - `highways with name uppercase`
 * roads_without_surface - `highways without surface tag`
+* roundabout_with_oneway - `roundabouts that have oneway tag`
 * wierd_names - `highways with weird characters`
 * wrong_oneway_tag - `highways with oneway = -1 `
 
