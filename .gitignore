@@ -1,2 +1,5 @@
-input_file/
-output/
+input_file/*
+!input_file/.gitkeep
+
+output/*
+!output/.gitkeep
